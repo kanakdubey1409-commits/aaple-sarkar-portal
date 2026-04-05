@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GovGuide Portal — Government Blue Design System */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Government Blue Palette — OKLCH */
+    --background: 0.975 0.006 240; /* #f0f4f8 light gray */
+    --foreground: 0.18 0.025 240; /* near-black blue-tinted */
+
+    --card: 1 0 0; /* white */
+    --card-foreground: 0.18 0.025 240;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.025 240;
+
+    /* Primary: Government Blue #00529B */
+    --primary: 0.42 0.13 255;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary: Dark Navy #003d75 */
+    --secondary: 0.31 0.11 255;
+    --secondary-foreground: 1 0 0;
+
+    --muted: 0.94 0.008 240;
+    --muted-foreground: 0.5 0.02 240;
+
+    /* Accent: Gold #FFD700 */
+    --accent: 0.86 0.17 90;
+    --accent-foreground: 0.2 0.04 240;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.012 240;
+    --input: 0.92 0.008 240;
+    --ring: 0.42 0.13 255;
+
+    /* Chart colors */
+    --chart-1: 0.42 0.13 255;
+    --chart-2: 0.31 0.11 255;
+    --chart-3: 0.86 0.17 90;
+    --chart-4: 0.6 0.1 200;
+    --chart-5: 0.7 0.08 220;
+
+    /* Sidebar (not primary use, but required) */
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.18 0.025 240;
+    --sidebar-primary: 0.42 0.13 255;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.008 240;
+    --sidebar-accent-foreground: 0.18 0.025 240;
+    --sidebar-border: 0.88 0.012 240;
+    --sidebar-ring: 0.42 0.13 255;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system,
+      sans-serif;
+  }
+}
+
+/* Responsive YouTube iframe wrapper */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0.5rem;
+}
+
+/* Government-style nav active state */
+.nav-link-active {
+  border-bottom: 2px solid #ffd700;
+  color: #00529b;
+  font-weight: 600;
+}
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #00529b 0%, #003d75 100%);
+}
+
+/* Service detail panel slide-in */
+.service-panel {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gold accent border for benefit cards */
+.benefit-card {
+  border-left: 4px solid #ffd700;
+}
+
+/* Blue top border for service detail panel */
+.detail-panel-border {
+  border-top: 4px solid #00529b;
+}
+
+/* Processing time info box */
+.info-box {
+  background: #e8f0f9;
+  border-left: 4px solid #00529b;
+  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f4f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #00529b;
+  border-radius: 3px;
+}
